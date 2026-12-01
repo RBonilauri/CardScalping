@@ -14,5 +14,11 @@ class Source(Protocol):
     async def fetch(self, client: httpx.AsyncClient) -> list[ProductSnapshot]: ...
 
 
-# Registre des sources actives, rempli site par site (Tâche 7).
-SOURCES: list[Source] = []
+def _registry() -> list[Source]:
+    from .joueclub import JoueClubSource
+
+    return [JoueClubSource()]
+
+
+# Registre des sources actives (ordre de docs/sites.md).
+SOURCES: list[Source] = _registry()
