@@ -143,3 +143,9 @@ async def test_category_used_by_filter(ctx):
     src.result = [snap("a", "1"), p]
     events = await cycle([src], ctx, T0 + timedelta(minutes=1))
     assert [e.product.external_id for e in events] == ["m"]
+
+
+def test_registry_has_supported_sources():
+    from cardscalping.sources import SOURCES
+
+    assert [s.id for s in SOURCES] == ["joueclub", "kingjouet"]

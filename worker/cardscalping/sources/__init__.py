@@ -16,8 +16,9 @@ class Source(Protocol):
 
 def _registry() -> list[Source]:
     from .joueclub import JoueClubSource
+    from .kingjouet import KingJouetSource
 
-    return [JoueClubSource()]
+    return [JoueClubSource(), KingJouetSource()]
 
 
 # Registre des sources actives (ordre de docs/sites.md).
