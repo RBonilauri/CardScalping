@@ -11,7 +11,7 @@ Règle appliquée (CLAUDE.md) : un site qui présente un défi anti-robot ou ren
 | 1 | JouéClub | **supporté** | HTML (sélecteurs) | aucune |
 | 2 | King Jouet | **supporté** | JSON embarqué `__NUXT_DATA__` (devalue) | aucune |
 | 3 | Micromania | à confirmer | HTML (SFCC) | Imperva/Incapsula : bloque après quelques requêtes rapprochées |
-| 4 | Auchan | à confirmer | HTML + microdata | DataDome présent (non déclenché lors du test) |
+| — | Auchan | **abandonné (v1)** | HTML + microdata | DataDome présent (non déclenché lors du test) |
 | — | Fnac | non supporté | — | DataDome : 403 sans cookies |
 | — | Cultura | non supporté | — | Cloudflare Turnstile, même dans un vrai navigateur |
 | — | Smyths Toys | non supporté | — | Imperva : « Pardon Our Interruption » sans cookies |
@@ -21,7 +21,7 @@ Règle appliquée (CLAUDE.md) : un site qui présente un défi anti-robot ou ren
 | — | Carrefour | non supporté | — | 429 + défi Cloudflare sans cookies |
 | — | Toys"R"Us | **retiré** | — | site France « en construction », pas de vente en ligne |
 
-Conséquence pour les grandes surfaces du Val-de-Marne (94) : **aucune n'est exploitable proprement en v1**. Leclerc et Carrefour bloquent. Auchan sert son catalogue national, mais le stock d'un magasin précis demande de sélectionner un magasin (parcours « Choisir vos courses »), et DataDome est présent. Pas de magasins proposés tant que ce point n'est pas tranché (voir Auchan).
+Grandes surfaces du Val-de-Marne (94) : **abandonnées en v1** (décision de Pickles, 2026-12-01). Leclerc et Carrefour bloquent. Auchan sert son catalogue national, mais le stock d'un magasin demande une sélection de magasin, la marketplace s'y mêle, et DataDome est présent. Repérage conservé ci-dessous pour une version ultérieure.
 
 ---
 
@@ -58,14 +58,14 @@ Conséquence pour les grandes surfaces du Val-de-Marne (94) : **aucune n'est exp
 - **Méthode** : Salesforce Commerce Cloud, HTML serveur ; tuiles `div.product-grid div.product-tile[data-pid]`, lien `/p/<slug>-<pid>.html`. Les boutons des tuiles indiquent la dispo : « Ajouter au panier » (dispo), « Créer une alerte » (rupture), « Voir plus » (précommande ou autre).
 - **Protection** : les premières requêtes sans cookies passent (200, 450–550 Ko). Après 5–6 requêtes rapprochées, Incapsula répond « Request unsuccessful » (200, < 1 Ko). À 1 requête/minute ça passe peut-être, mais à tester sur la VM avant d'écrire la source. Le worker doit traiter cette page comme un échec (`SiteError`) et non comme un listing vide.
 
-## Auchan — à confirmer
+## Auchan — abandonné (v1)
 
 - `https://www.auchan.fr/recherche?text=pokemon+booster` sans cookies : 200, ~630 Ko, tuiles `article.product-thumbnail` avec microdata (`itemprop=offers`, `meta[itemprop=price]`, `meta[itemprop=availability]`).
 - Problèmes :
   1. résultats mêlés à des **vendeurs marketplace** (« Vendu par Multishop ») qui revendent au-dessus du prix ; à filtrer (`data-current-seller-type`, libellé vendeur) ;
   2. le stock **d'un magasin/drive du 94** exige de choisir un magasin (contexte de session). Sans cela, on ne voit que le catalogue national ;
   3. DataDome est chargé sur la page : risque de blocage dès que le volume augmente.
-- Décision à prendre par Pickles : suivre le catalogue national Auchan (vendu par Auchan uniquement), ou abandonner.
+- Décision (Pickles, 2026-12-01) : abandonné pour la v1.
 
 ## Sites non supportés
 

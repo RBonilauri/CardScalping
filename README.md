@@ -18,7 +18,7 @@ worker Python (VM Oracle, toutes les 60 s)
 
 ## Sites suivis (v1)
 
-Supportés : **JouéClub**, **King Jouet**. À confirmer : Micromania, Auchan. Non supportés (protections anti-robot) : Fnac, Cultura, Smyths Toys, La Grande Récré, Maison de la Presse, Leclerc, Carrefour. Retiré : Toys"R"Us. Détail : [`docs/sites.md`](docs/sites.md).
+Supportés : **JouéClub**, **King Jouet**. À confirmer : Micromania. Abandonnés en v1 : grandes surfaces (Auchan, Leclerc, Carrefour). Non supportés (protections anti-robot) : Fnac, Cultura, Smyths Toys, La Grande Récré, Maison de la Presse. Retiré : Toys"R"Us. Détail : [`docs/sites.md`](docs/sites.md).
 
 ## Organisation du dépôt
 
@@ -32,6 +32,7 @@ Supportés : **JouéClub**, **King Jouet**. À confirmer : Micromania, Auchan. N
 ## Documentation
 
 - Conception : [`docs/superpowers/specs/2026-12-01-cardscalping-design.md`](docs/superpowers/specs/2026-12-01-cardscalping-design.md)
+- Repérage des sites : [`docs/sites.md`](docs/sites.md)
 
 ## Démarrage
 

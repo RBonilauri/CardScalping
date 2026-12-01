@@ -171,3 +171,4 @@ deploy/      # unit systemd, deploy.sh, notes Oracle
 - Pas de coût mensuel → Oracle Always Free.
 - **Produits scellés uniquement.**
 - Grandes surfaces : magasins/drives du **Val-de-Marne (94)**.
+- **Grandes surfaces (Leclerc, Carrefour, Auchan) abandonnées en v1** après repérage (2026-12-01) : protections anti-robot ou stock magasin inaccessible sans sélection de magasin. Voir `docs/sites.md`.
