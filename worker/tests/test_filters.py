@@ -49,3 +49,13 @@ def test_non_sealed_rejected(title):
 )
 def test_matches_priority(title, keywords, expected):
     assert matches_priority(title, keywords) is expected
+
+
+def test_category_supplies_pokemon_when_title_lacks_it():
+    title = "Collection Création de Deck Miaouss-ex"
+    assert is_sealed_tcg(title, RULES) is False
+    assert is_sealed_tcg(title, RULES, category="Pokemon") is True
+
+
+def test_category_exclusion_still_applies():
+    assert is_sealed_tcg("Classeur à anneaux Pikachu", RULES, category="Pokemon") is False

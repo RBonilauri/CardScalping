@@ -18,6 +18,8 @@ class ProductSnapshot:
     available: bool
     image_url: str | None = None
     preorder: bool = False
+    # Catégorie / licence fournie par le site (ex. "Pokemon"), utilisée par le filtre.
+    category: str | None = None
 
     @property
     def key(self) -> str:

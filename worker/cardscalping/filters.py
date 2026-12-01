@@ -38,8 +38,9 @@ def load_rules(path: Path) -> FilterRules:
     )
 
 
-def is_sealed_tcg(title: str, rules: FilterRules) -> bool:
-    norm = normalize(title)
+def is_sealed_tcg(title: str, rules: FilterRules, category: str | None = None) -> bool:
+    """Titre + catégorie éventuelle : « pokemon » quelque part, un motif inclus, aucun exclu."""
+    norm = normalize(f"{title} {category or ''}")
     if not _contains(norm, "pokemon"):
         return False
     if any(_contains(norm, p) for p in rules.exclude):

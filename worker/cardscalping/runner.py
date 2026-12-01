@@ -65,7 +65,7 @@ async def run_cycle(
         if isinstance(result, Exception):
             _fail(source.id, result, health, now, events)
             continue
-        snapshots = [s for s in result if is_sealed_tcg(s.title, rules)]
+        snapshots = [s for s in result if is_sealed_tcg(s.title, rules, s.category)]
         if not snapshots:
             if store.count_for_site(source.id) > 0:
                 # Mise en page cassée / listing vide : ne pas faire passer tout le catalogue en rupture.

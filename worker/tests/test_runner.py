@@ -133,3 +133,13 @@ async def test_console_publisher_format(capsys):
     out = capsys.readouterr().out
     for part in ("NEW", "fnac", "Pokémon Display 36 boosters", "215,99 €", "https://fnac/1", "★"):
         assert part in out
+
+
+async def test_category_used_by_filter(ctx):
+    store, _, _ = ctx
+    p = ProductSnapshot("a", "m", "Collection Création de Deck Miaouss-ex", "https://a/m", 1399, True, category="Pokemon")
+    src = FakeSource("a", [snap("a", "1")])
+    await cycle([src], ctx, T0)
+    src.result = [snap("a", "1"), p]
+    events = await cycle([src], ctx, T0 + timedelta(minutes=1))
+    assert [e.product.external_id for e in events] == ["m"]
