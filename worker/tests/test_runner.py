@@ -149,3 +149,21 @@ def test_registry_has_supported_sources():
     from cardscalping.sources import SOURCES
 
     assert [s.id for s in SOURCES] == ["joueclub", "kingjouet"]
+
+
+async def test_truncated_source_pushed_off_product_is_not_back_in_stock(ctx):
+    src = FakeSource("a", [snap("a", "1"), snap("a", "2")])
+    src.listing_is_complete = False
+    await cycle([src], ctx, T0)
+    src.result = [snap("a", "2"), snap("a", "3")]  # « 1 » sort de la page tronquée
+    await cycle([src], ctx, T0 + timedelta(minutes=1))
+    src.result = [snap("a", "1"), snap("a", "2"), snap("a", "3")]
+    assert await cycle([src], ctx, T0 + timedelta(minutes=2)) == []
+
+
+def test_joueclub_listing_declared_truncated():
+    from cardscalping.sources.joueclub import JoueClubSource
+    from cardscalping.sources.kingjouet import KingJouetSource
+
+    assert JoueClubSource.listing_is_complete is False
+    assert KingJouetSource.listing_is_complete is True

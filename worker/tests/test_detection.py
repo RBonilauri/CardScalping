@@ -74,3 +74,11 @@ def test_priority_flag(store):
     new = snap("2", title="Pokémon Display 36 boosters")
     events = run(store, [snap("1"), new], T0 + timedelta(minutes=1), ["display"])
     assert len(events) == 1 and events[0].type is EventType.NEW and events[0].priority is True
+
+
+def test_truncated_listing_does_not_mark_absent_unavailable(store):
+    run(store, [snap("1"), snap("2")], T0)
+    detect(store, SITE, [snap("2")], T0 + timedelta(minutes=1), [], mark_absent_unavailable=False)
+    assert store.get(snap("1").key).available is True
+    events = detect(store, SITE, [snap("1"), snap("2")], T0 + timedelta(minutes=2), [], mark_absent_unavailable=False)
+    assert events == []

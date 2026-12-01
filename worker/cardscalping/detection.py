@@ -17,8 +17,13 @@ def detect(
     snapshots: list[ProductSnapshot],
     now: datetime,
     priority_keywords: Sequence[str],
+    mark_absent_unavailable: bool = True,
 ) -> list[Event]:
-    """Les snapshots sont supposés déjà filtrés (scellé TCG uniquement)."""
+    """Les snapshots sont supposés déjà filtrés (scellé TCG uniquement).
+
+    `mark_absent_unavailable` : vrai pour un listing complet (souvent le site masque les ruptures) ;
+    faux pour un listing tronqué (ex. 25 dernières nouveautés), où un produit absent est juste sorti de la page.
+    """
     if not store.is_seeded(site_id):
         # Amorçage silencieux : on enregistre tout sans alerter.
         for snap in snapshots:
@@ -52,7 +57,8 @@ def detect(
                 )
             )
 
-    # Beaucoup de sites masquent les ruptures : un produit absent du listing est indisponible.
-    for key in store.keys_for_site(site_id) - seen:
-        store.set_available(key, False)
+    if mark_absent_unavailable:
+        # Beaucoup de sites masquent les ruptures : un produit absent du listing est indisponible.
+        for key in store.keys_for_site(site_id) - seen:
+            store.set_available(key, False)
     return events

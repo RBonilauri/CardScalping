@@ -10,6 +10,8 @@ from ..models import ProductSnapshot
 
 class Source(Protocol):
     id: str  # "fnac", "leclerc:<magasin>"
+    # Faux si le listing ne montre qu'une partie du catalogue (absent ≠ rupture). Défaut : True.
+    listing_is_complete: bool
 
     async def fetch(self, client: httpx.AsyncClient) -> list[ProductSnapshot]: ...
 

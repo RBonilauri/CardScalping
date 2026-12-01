@@ -75,7 +75,8 @@ async def run_cycle(
                 # Pas d'amorçage sur une liste vide, sinon le 1er vrai listing déclencherait une avalanche de NEW.
                 health.record_success(source.id, now)
                 continue
-        events.extend(detect(store, source.id, snapshots, now, settings.priority_keywords))
+        complete = getattr(source, "listing_is_complete", True)
+        events.extend(detect(store, source.id, snapshots, now, settings.priority_keywords, complete))
         health.record_success(source.id, now)
 
     if events:

@@ -65,6 +65,7 @@ def parse_listing(raw: str) -> list[ProductSnapshot]:
 
 class JoueClubSource:
     id = SITE_ID
+    listing_is_complete = False  # 25 dernières nouveautés seulement
 
     async def fetch(self, client: httpx.AsyncClient) -> list[ProductSnapshot]:
         return parse_listing(await fetch_text(client, LISTING_URL))

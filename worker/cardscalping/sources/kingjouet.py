@@ -102,6 +102,7 @@ def parse_listing(raw: str) -> list[ProductSnapshot]:
 
 class KingJouetSource:
     id = SITE_ID
+    listing_is_complete = True  # 16 produits, une seule page
 
     async def fetch(self, client: httpx.AsyncClient) -> list[ProductSnapshot]:
         return parse_listing(await fetch_text(client, LISTING_URL))
