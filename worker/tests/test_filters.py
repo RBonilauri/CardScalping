@@ -59,3 +59,8 @@ def test_category_supplies_pokemon_when_title_lacks_it():
 
 def test_category_exclusion_still_applies():
     assert is_sealed_tcg("Classeur à anneaux Pikachu", RULES, category="Pokemon") is False
+
+
+def test_asmodee_brand_as_category_marks_tcg():
+    assert is_sealed_tcg("POKEMON - POKEBALL Q4 01", RULES, category="ASMODEE POKEMON") is True
+    assert is_sealed_tcg("POKEMON - POKEBALL Q4 01", RULES) is False

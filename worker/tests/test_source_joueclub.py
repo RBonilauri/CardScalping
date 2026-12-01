@@ -47,3 +47,9 @@ async def test_fetch_requests_listing_once():
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         snaps = await JoueClubSource().fetch(client)
     assert calls == [LISTING_URL] and len(snaps) == 8
+
+
+def test_parse_listing_brand_as_category():
+    snaps = by_id(parse_listing(FIXTURE))
+    assert snaps["41135760"].category == "ASMODEE POKEMON"
+    assert snaps["41272180"].category == "LEGO"

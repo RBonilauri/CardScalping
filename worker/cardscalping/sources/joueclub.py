@@ -43,6 +43,7 @@ def _parse_tile(tile: Node) -> ProductSnapshot | None:
         child = child.next
     price = tile.css_first(".main-price .price-value")
     img = tile.css_first(".product__imageLink img")
+    brand = tile.css_first(".product__brand-card")
     return ProductSnapshot(
         site_id=SITE_ID,
         external_id=external_id,
@@ -51,6 +52,8 @@ def _parse_tile(tile: Node) -> ProductSnapshot | None:
         price_cents=price_to_cents(price.text()) if price is not None else None,
         available=_web_available(tile),
         image_url=img.attributes.get("src") if img is not None else None,
+        # « ASMODEE POKEMON » = JCC : sert au filtre quand le titre est peu explicite.
+        category=brand.text(strip=True) if brand is not None else None,
     )
 
 
