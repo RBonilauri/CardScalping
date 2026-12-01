@@ -35,7 +35,29 @@ Fnac · Cultura · JouéClub · Smyths Toys · Toys"R"Us · Micromania · King J
 
 ## Démarrage
 
-*À compléter au fil de la construction* (installation du worker, configuration Firebase, build de l'app, déploiement Oracle).
+### Worker (local)
+
+Prérequis : Python 3.12.
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+cd worker
+pip install -e .[dev]
+pytest -v                          # tests (aucun appel réseau)
+python -m cardscalping.runner      # boucle de surveillance, sortie console ; Ctrl+C pour arrêter
+```
+
+Variables d'environnement (facultatives, aussi lisibles depuis un fichier `.env` chargé par votre shell) :
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `CARDSCALPING_PRIORITY` | mots-clés prioritaires, séparés par des virgules (ex. `display,ETB`) | aucun |
+| `CARDSCALPING_DB` | fichier SQLite de l'état local | `cardscalping.db` |
+| `CARDSCALPING_FILTERS` | règles du filtre scellé TCG | `worker/config/filters.toml` |
+
+Au premier passage d'un site, tout est enregistré **sans alerte** (amorçage) ; les alertes commencent au passage suivant.
+
+*Configuration Firebase, app Android et déploiement Oracle : à venir (plans 2 et 3).*
 
 ## Coût
 

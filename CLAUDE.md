@@ -29,4 +29,10 @@ Alertes rapides (≤ ~2 min) quand un produit **scellé** Pokémon TCG apparaît
 
 ## Commandes
 
-*À compléter quand le worker et l'app existent* (tests, lancement local, build APK, déploiement).
+Worker (depuis la racine, venv Python 3.12 activé) :
+
+- Installation : `cd worker && pip install -e .[dev]`
+- Tests : `cd worker && pytest -v`
+- Lancement local : `cd worker && python -m cardscalping.runner` (env : `CARDSCALPING_PRIORITY`, `CARDSCALPING_DB`, `CARDSCALPING_FILTERS`)
+
+*App (build APK) et déploiement : à compléter (plans 2 et 3).*
