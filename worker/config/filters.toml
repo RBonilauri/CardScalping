@@ -1,0 +1,6 @@
+# Règles du filtre « produit scellé Pokémon TCG ».
+# Motifs comparés sur le titre normalisé (minuscules, sans accents, ponctuation → espace),
+# par mot entier ou séquence de mots. La catégorie fournie par la source (licence, marque) est aussi lue :
+# « asmodee » = distributeur du JCC Pokémon en France (marque « ASMODEE POKEMON » chez JouéClub).
+include = ["asmodee", "booster", "boosters", "coffrets", "decks", "blisters", "packs", "tins", "display", "etb", "coffret", "coffret dresseur d elite", "tripack", "tri pack", "pokebox", "mini tin", "tin", "deck", "blister", "bundle", "collection premium", "pack"]
+exclude = ["peluche", "figurine", "jeu video", "switch", "puzzle", "t shirt", "sweat", "casquette", "protege cartes", "sleeves", "classeur", "portfolio", "deckbox", "deck box", "tapis", "album", "lego", "funko"]
