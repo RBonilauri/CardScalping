@@ -53,6 +53,8 @@ Variables d'environnement (facultatives, aussi lisibles depuis un fichier `.env`
 | Variable | Rôle | Défaut |
 |---|---|---|
 | `CARDSCALPING_PRIORITY` | mots-clés prioritaires, séparés par des virgules (ex. `display,ETB`) | aucun |
+| `CARDSCALPING_PUBLISHER` | `console` ou `firebase` (voir `docs/firebase.md`) | `console` |
+| `CARDSCALPING_FIREBASE_KEY` | chemin de la clé de compte de service (hors dépôt) ; requis avec `firebase` | — |
 | `CARDSCALPING_DB` | fichier SQLite de l'état local | `cardscalping.db` |
 | `CARDSCALPING_FILTERS` | règles du filtre scellé TCG | `worker/config/filters.toml` |
 
