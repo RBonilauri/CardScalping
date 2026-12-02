@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "238732108765",
+    "project_id": "cardscalping",
+    "storage_bucket": "cardscalping.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:238732108765:android:9bce307a3b98cb9bda8c34",
+        "android_client_info": {
+          "package_name": "com.pickles.cardscalping"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "238732108765-kqr6btutd6m76kjfuuas5mlmeaqk4cq9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7F3rACI_CzZ9Jz9bXz6ZG7a1adGtRw_s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "238732108765-kqr6btutd6m76kjfuuas5mlmeaqk4cq9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
