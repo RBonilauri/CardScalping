@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Seul le compte de Pickles lit et écrit. Le worker passe par l'Admin SDK (hors règles).
+    match /{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == "REMPLACER_PAR_UID";
+    }
+  }
+}

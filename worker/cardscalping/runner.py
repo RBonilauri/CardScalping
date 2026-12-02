@@ -17,6 +17,9 @@ from .filters import FilterRules, is_sealed_tcg, load_rules
 from .health import HealthTracker
 from .http import SiteError, make_client
 from .models import Event, ProductSnapshot
+from collections.abc import Callable, Mapping
+
+from .firebase_publisher import FirebaseGateway, FirestorePublisher
 from .publisher import ConsolePublisher, Publisher
 from .sources import SOURCES, Source
 from .state import StateStore
@@ -98,13 +101,34 @@ def _settings_from_env() -> Settings:
     return Settings(priority_keywords=[k.strip() for k in raw.split(",") if k.strip()])
 
 
+def _admin_gateway(key_path: str) -> FirebaseGateway:
+    from .firebase_admin_gateway import AdminGateway  # import tardif : lib optionnelle
+
+    return AdminGateway(key_path)
+
+
+def make_publisher(
+    env: Mapping[str, str],
+    gateway_factory: Callable[[str], FirebaseGateway] = _admin_gateway,
+) -> Publisher:
+    kind = env.get("CARDSCALPING_PUBLISHER", "console")
+    if kind == "console":
+        return ConsolePublisher()
+    if kind == "firebase":
+        key = env.get("CARDSCALPING_FIREBASE_KEY")
+        if not key:
+            raise SystemExit("CARDSCALPING_PUBLISHER=firebase exige CARDSCALPING_FIREBASE_KEY (chemin de la clé de compte de service)")
+        return FirestorePublisher(gateway_factory(key))
+    raise SystemExit(f"CARDSCALPING_PUBLISHER inconnu : {kind!r} (console ou firebase)")
+
+
 async def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     store = StateStore(os.environ.get("CARDSCALPING_DB", "cardscalping.db"))
     rules = load_rules(Path(os.environ.get("CARDSCALPING_FILTERS", DEFAULT_FILTERS)))
     settings = _settings_from_env()
     health = HealthTracker()
-    publisher = ConsolePublisher()
+    publisher = make_publisher(os.environ)
     log.info("démarrage : %d source(s), mots-clés prioritaires %s", len(SOURCES), settings.priority_keywords)
     async with make_client() as client:
         while True:
