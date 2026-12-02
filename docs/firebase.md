@@ -25,3 +25,15 @@ Vérification : après un événement, un document apparaît dans la collection 
 ## 3. Quotas Spark
 
 Le worker n'écrit que sur événement (NEW / BACK_IN_STOCK / SITE_DOWN) : quelques dizaines d'écritures par jour, très loin de la limite de 20 000.
+
+## 4. Installer l'app et tester de bout en bout
+
+1. GitHub → onglet **Actions** → dernier run « app-apk » vert → artefact **cardscalping-debug-apk** (zip contenant `app-debug.apk`). Télécharge-le sur le téléphone, décompresse, installe (autoriser les sources inconnues si Android le demande). Une version plus récente de la CI peut demander de désinstaller l'ancienne (même signature de debug non garantie).
+2. Ouvre l'app, connecte-toi avec l'e-mail et le mot de passe créés dans la console, autorise les notifications.
+3. Sur le PC, envoie un événement fictif :
+   ```
+   cd worker
+   CARDSCALPING_PUBLISHER=firebase CARDSCALPING_FIREBASE_KEY=~/cardscalping-key.json python -m cardscalping.send_test_event
+   ```
+4. Attendu : la carte « TEST — Coffret Dresseur d'Élite… » apparaît dans le Flux en moins de 5 secondes, et une notification prioritaire arrive. Teste avec l'app ouverte, en arrière-plan, puis fermée (balayée) : un toucher sur la notification ouvre la page indiquée.
+5. Si rien n'arrive : vérifie qu'un document est bien apparu dans `events` (console Firestore). S'il y est mais pas la notification : vérifie l'autorisation des notifications de l'app dans les réglages Android.

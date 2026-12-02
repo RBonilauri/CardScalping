@@ -35,4 +35,6 @@ Worker (depuis la racine, venv Python 3.12 activé) :
 - Tests : `cd worker && pytest -v`
 - Lancement local : `cd worker && python -m cardscalping.runner` (env : `CARDSCALPING_PRIORITY`, `CARDSCALPING_DB`, `CARDSCALPING_FILTERS`, `CARDSCALPING_PUBLISHER` = console|firebase, `CARDSCALPING_FIREBASE_KEY` ; voir `docs/firebase.md`)
 
-*App (build APK) et déploiement : à compléter (plans 2 et 3).*
+App (Flutter, Android) : pas de Flutter local requis. La CI `.github/workflows/app-apk.yml` génère le projet Android (`flutter create`), le patche (`app/tool/prepare_android.py`), lance `flutter analyze` + `flutter test`, puis compile l'APK debug (artefact `cardscalping-debug-apk`). Config Firebase et test de bout en bout : `docs/firebase.md`.
+
+*Déploiement Oracle : à compléter (plan 3).*
