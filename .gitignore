@@ -6,3 +6,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .superpowers/
+
+# App Flutter : projet Android généré par la CI
+app/android/
+app/build/
+app/.dart_tool/
+app/.flutter-plugins*
+app/pubspec.lock
