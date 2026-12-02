@@ -13,6 +13,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
+  String? _error;
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -22,7 +24,23 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    await widget.auth.signIn(_email.text.trim(), _password.text);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    String? error;
+    try {
+      await widget.auth.signIn(_email.text.trim(), _password.text);
+    } on AuthFailure catch (e) {
+      error = e.message;
+    } catch (_) {
+      error = 'Erreur inattendue.';
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _error = error;
+    });
   }
 
   @override
@@ -44,7 +62,18 @@ class _LoginScreenState extends State<LoginScreen> {
               decoration: const InputDecoration(labelText: 'Mot de passe'),
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _submit, child: const Text('Se connecter')),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            FilledButton(
+              onPressed: _busy ? null : _submit,
+              child: const Text('Se connecter'),
+            ),
           ],
         ),
       ),
